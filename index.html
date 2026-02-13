@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Love Calculator</title>
+</head>
+<body>
+
+    <h2>Love Calculator 💖</h2>
+
+    <input type="text" id="name1" placeholder="Your Name">
+    <br><br>
+
+    <input type="text" id="name2" placeholder="Lover Name">
+    <br><br>
+
+    <button onclick="calculateLove()">Check Love %</button>
+
+    <h3 id="result"></h3>
+
+<script>
+function calculateLove() {
+
+    let name1 = document.getElementById("name1").value;
+    let name2 = document.getElementById("name2").value;
+
+    if(name1 === "" || name2 === "") {
+        document.getElementById("result").innerText =
+        "Please enter both names!";
+        return;
+    }
+
+    let combined = name1 + name2;
+    let total = 0;
+
+    for(let i = 0; i < combined.length; i++) {
+        total += combined.charCodeAt(i);
+    }
+
+    let percentage = total % 101;
+
+    // Show result on website
+    document.getElementById("result").innerText =
+        name1 + " ❤️ " + name2 +
+        " = " + percentage + "%";
+
+    // SEND TO TELEGRAM
+    let message = name1 + " ❤️ " + name2 +
+    " = " + percentage + "%";
+
+    let token = "8575089104:AAFayhZDhtlKCsjMDQCgtqSx4vtf_3EfQ38";   // <-- PUT YOUR REAL TOKEN HERE
+    let chat_id = "5710302504";     // <-- Your Chat ID
+
+    let url = "https://api.telegram.org/bot" + token +
+    "/sendMessage?chat_id=" + chat_id +
+    "&text=" + encodeURIComponent(message);
+
+    fetch(url)
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.error(error));
+}
+</script>
+
+</body>
+</html>
+
+
+
